@@ -113,6 +113,21 @@ The component supports writing to the following Airtable field types:
 
 **Note**: Calculated/formula fields and lookup fields are not writable and cannot be used as destinations.
 
+Timezone handling
+-----------------
+
+When working with `dateTime` fields, be aware of the following behavior:
+
+- Timestamps from Keboola Storage are passed to Airtable **without any timezone conversion**.
+- When the component creates a new table, `dateTime` fields are configured with `timeZone: "utc"`.
+- Airtable interprets incoming timestamps as UTC and displays them according to the workspace's timezone setting.
+
+This means that if your source data contains timestamps in a local timezone (e.g., CET/CEST), Airtable will interpret them as UTC. When displayed in the Airtable UI, they may appear shifted by the offset between UTC and your local timezone (e.g., +1 hour for CET).
+
+**Workarounds:**
+- Convert your timestamps to UTC in Keboola before writing to Airtable.
+- Use Airtable's formula fields to adjust the displayed time after import.
+
 Input
 =====
 
